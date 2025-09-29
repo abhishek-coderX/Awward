@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import Button from './Button';
@@ -6,6 +6,17 @@ import Button from './Button';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(new Audio('/audio/loop.mp3'));
+
+  const toggleAudio = () => {
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
+    }
+    setIsPlaying(!isPlaying);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,8 +90,9 @@ const Navbar = () => {
             {/* CTA Button */}
             <div className="hidden md:block">
               <Button
-                title="Play Now"
+                title={isPlaying ? "Pause" : "Play Now"}
                 containerClass="bg-yellow-300 hover:bg-yellow-400 transition-colors duration-300"
+                onClick={toggleAudio}
               />
             </div>
 
@@ -119,8 +131,9 @@ const Navbar = () => {
               ))}
               <div className="pt-4 border-t border-white/10">
                 <Button
-                  title="Play Now"
+                  title={isPlaying ? "Pause" : "Play Now"}
                   containerClass="w-full bg-yellow-300 hover:bg-yellow-400 transition-colors duration-300 justify-center"
+                  onClick={toggleAudio}
                 />
               </div>
             </div>
