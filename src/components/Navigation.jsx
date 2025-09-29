@@ -13,6 +13,7 @@ const Navbar = () => {
     if (isPlaying) {
       audioRef.current.pause();
     } else {
+      audioRef.current.loop = true;
       audioRef.current.play();
     }
     setIsPlaying(!isPlaying);
